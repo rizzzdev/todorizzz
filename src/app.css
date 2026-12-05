@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@material-symbols/font-400";
+
+@theme {
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Canvas & Surface Tokens */
+  --color-cream-canvas: #fdfbf7;
+  --color-cream-surface: #fffdfa;
+  --color-cream-muted: #f4efe6;
+  --color-cream-border: #ebdccf;
+  --color-cream-border-focus: #cbb49e;
+
+  /* Maroon Brand Scale Tokens */
+  --color-maroon-50: #fdf2f4;
+  --color-maroon-100: #fce7eb;
+  --color-maroon-200: #f7c3cb;
+  --color-maroon-300: #f094a3;
+  --color-maroon-400: #e25870;
+  --color-maroon-500: #cc294a;
+  --color-maroon-600: #af1b3a;
+  --color-maroon-700: #93132e;
+  --color-maroon-800: #7b1124;
+  --color-maroon-900: #5f0d1c;
+  --color-maroon-950: #38040d;
+
+  /* Typography / Ink Tokens */
+  --color-ink-primary: #2d2325;
+  --color-ink-secondary: #5e5052;
+  --color-ink-muted: #8b7d7f;
+
+  /* Kuadran 1: Urgent & Important (Deep Maroon) */
+  --color-q1-bg: #fdf2f4;
+  --color-q1-border: #f7c3cb;
+  --color-q1-text: #7b1124;
+  --color-q1-accent: #93132e;
+
+  /* Kuadran 2: Important & Not Urgent (Terracotta Rust) */
+  --color-q2-bg: #fdf6f0;
+  --color-q2-border: #f8d3b8;
+  --color-q2-text: #9a3412;
+  --color-q2-accent: #c2410c;
+
+  /* Kuadran 3: Urgent & Not Important (Warm Ochre / Amber) */
+  --color-q3-bg: #fef9ec;
+  --color-q3-border: #fde4a8;
+  --color-q3-text: #b45309;
+  --color-q3-accent: #d97706;
+
+  /* Kuadran 4: Not Urgent & Not Important (Warm Stone / Taupe) */
+  --color-q4-bg: #f6f4f1;
+  --color-q4-border: #ded8d2;
+  --color-q4-text: #57534e;
+  --color-q4-accent: #78716c;
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--color-cream-canvas);
+  color: var(--color-ink-primary);
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Material Symbols Helper */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Shimmer Loading Animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--color-cream-muted) 25%, var(--color-cream-surface) 50%, var(--color-cream-muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==========================================================================
+   Custom Scrollbar (Minimalist Cream & Maroon)
+   ========================================================================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cream-border-focus) var(--color-cream-muted);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-muted);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cream-border-focus);
+  border-radius: 9999px;
+  border: 1px solid var(--color-cream-surface);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-maroon-300);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ==========================================================================
+   Todorizzz Markdown Typography Styles
+   ========================================================================== */
+.prose-todorizzz {
+  color: var(--color-ink-primary);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.prose-todorizzz h1 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink-primary);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.prose-todorizzz h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink-primary);
+  margin-top: 0.875rem;
+  margin-bottom: 0.375rem;
+  letter-spacing: -0.01em;
+}
+
+.prose-todorizzz h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-todorizzz p {
+  margin-bottom: 0.625rem;
+  color: var(--color-ink-secondary);
+}
+
+.prose-todorizzz strong {
+  color: var(--color-ink-primary);
+  font-weight: 600;
+}
+
+.prose-todorizzz em {
+  font-style: italic;
+}
+
+.prose-todorizzz ul {
+  list-style-type: disc;
+  list-style-position: inside;
+  margin-bottom: 0.625rem;
+  color: var(--color-ink-secondary);
+  padding-left: 0.25rem;
+}
+
+.prose-todorizzz ol {
+  list-style-type: decimal;
+  list-style-position: inside;
+  margin-bottom: 0.625rem;
+  color: var(--color-ink-secondary);
+  padding-left: 0.25rem;
+}
+
+.prose-todorizzz li {
+  margin-bottom: 0.25rem;
+}
+
+.prose-todorizzz blockquote {
+  border-left: 3px solid var(--color-maroon-800);
+  background-color: var(--color-maroon-50);
+  padding: 0.5rem 0.75rem;
+  margin: 0.75rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+  color: var(--color-maroon-900);
+}
+
+.prose-todorizzz code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  background-color: var(--color-cream-muted);
+  color: var(--color-maroon-900);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-cream-border);
+}
+
+.prose-todorizzz pre {
+  background-color: var(--color-cream-canvas);
+  border: 1px solid var(--color-cream-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  font-size: 0.75rem;
+}
+
+.prose-todorizzz pre code {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  color: var(--color-ink-primary);
+}
+
+.prose-todorizzz a {
+  color: var(--color-maroon-800);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.prose-todorizzz a:hover {
+  color: var(--color-maroon-900);
+}
+
+.prose-todorizzz hr {
+  border-color: var(--color-cream-border);
+  margin: 1rem 0;
+}
+
+.prose-todorizzz table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.prose-todorizzz th,
+.prose-todorizzz td {
+  border: 1px solid var(--color-cream-border);
+  padding: 0.5rem 0.75rem;
+}
+
+.prose-todorizzz th {
+  background-color: var(--color-cream-muted);
+  font-weight: 600;
+  color: var(--color-ink-primary);
+}
+

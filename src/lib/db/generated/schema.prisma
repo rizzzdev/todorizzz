@@ -1,0 +1,128 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+  output        = "../src/lib/db/generated"
+}
+
+/// Kuadran Matriks Eisenhower berdasarkan sumbu Urgensi dan Kepentingan
+enum TaskQuadrant {
+  DO_FIRST // Penting & Mendesak (Krisis / Lakukan Segera / Do First)
+  SCHEDULE // Penting & Tidak Mendesak (Pertumbuhan Jangka Panjang / Jadwalkan / Schedule)
+  DELEGATE // Tidak Penting & Mendesak (Interupsi / Delegasikan / Delegate)
+  ELIMINATE // Tidak Penting & Tidak Mendesak (Distraksi / Hapus / Eliminate)
+}
+
+enum TaskStatus {
+  TODO // Belum Dikerjakan
+  IN_PROGRESS // Sedang Berjalan
+  DONE // Selesai
+  CANCELLED // Dibatalkan
+}
+
+model User {
+  id           String  @id @default(cuid()) @map("id")
+  username     String  @map("username") @db.VarChar(50)
+  fullName     String  @map("full_name") @db.VarChar(100)
+  email        String? @map("email") @db.VarChar(150)
+  passwordHash String  @map("password_hash") @db.Text
+  role         String  @default("USER") @map("role") @db.VarChar(20)
+
+  // Audit Timestamps
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  // Actor Attribution
+  createdBy String? @map("created_by")
+  updatedBy String? @map("updated_by")
+  deletedBy String? @map("deleted_by")
+
+  // Relations
+  sessions Session[]
+  tasks    Task[]
+
+  // Catatan Partial Unique Index untuk Migrasi SQL Tahap 4:
+  // CREATE UNIQUE INDEX uq_users_username_active ON users(username) WHERE deleted_at IS NULL;
+  // CREATE UNIQUE INDEX uq_users_email_active ON users(email) WHERE deleted_at IS NULL AND email IS NOT NULL;
+  @@index([username, deletedAt])
+  @@index([email, deletedAt])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid()) @map("id")
+  token     String   @unique @map("token")
+  userId    String   @map("user_id")
+  role      String   @map("role") @db.VarChar(20)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  // Audit Timestamps
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Task {
+  id          String       @id @default(cuid()) @map("id")
+  userId      String       @map("user_id")
+  title       String       @map("title") @db.VarChar(255)
+  description String?      @map("description") @db.Text
+  quadrant    TaskQuadrant @default(DO_FIRST) @map("quadrant")
+  status      TaskStatus   @default(TODO) @map("status")
+  dueDate     DateTime?    @map("due_date") @db.Timestamptz(3)
+  completedAt DateTime?    @map("completed_at") @db.Timestamptz(3)
+  sortOrder   Int          @default(0) @map("sort_order")
+
+  // Audit Timestamps
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  // Actor Attribution
+  createdBy String? @map("created_by")
+  updatedBy String? @map("updated_by")
+  deletedBy String? @map("deleted_by")
+
+  // Relations
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attachments TaskAttachment[]
+
+  @@index([userId, deletedAt])
+  @@index([userId, quadrant, status, deletedAt])
+  @@index([userId, dueDate, deletedAt])
+  @@map("tasks")
+}
+
+model TaskAttachment {
+  id       String @id @default(cuid()) @map("id")
+  taskId   String @map("task_id")
+  fileName String @map("file_name") @db.VarChar(255)
+  fileSize Int    @map("file_size")
+  fileType String @map("file_type") @db.VarChar(100)
+  filePath String @map("file_path") @db.Text
+
+  // Audit Timestamps
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  // Actor Attribution
+  createdBy String? @map("created_by")
+  updatedBy String? @map("updated_by")
+  deletedBy String? @map("deleted_by")
+
+  // Relations
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId, deletedAt])
+  @@map("task_attachments")
+}

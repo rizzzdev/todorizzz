@@ -1,0 +1,49 @@
+{
+	"name": "todolist",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"check:status": "bun scripts/check-status.ts",
+		"audit:strict": "bun x svelte-check --tsconfig ./tsconfig.json && bun x tsc --noEmit && bun audit",
+		"audit:seed": "bun prisma/seed.ts && bun prisma/seed.ts",
+		"verify:all": "bun run audit:strict && bun run audit:seed && bun run check:status 7"
+	},
+	"devDependencies": {
+		"@fontsource/poppins": "^5.3.0",
+		"@material-symbols/font-400": "^0.47.1",
+		"@prisma/adapter-pg": "^7.10.0",
+		"@prisma/client": "^7.10.0",
+		"@sveltejs/adapter-node": "^5.5.7",
+		"@sveltejs/kit": "^2.63.0",
+		"@sveltejs/vite-plugin-svelte": "^7.1.2",
+		"@tailwindcss/vite": "^4.3.3",
+		"@types/bcrypt": "^6.0.0",
+		"idb": "^8.0.3",
+		"prisma": "7.10.0",
+		"svelte": "^5.56.1",
+		"svelte-check": "^4.6.0",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.16",
+		"zod": "^4.5.4"
+	},
+	"dependencies": {
+		"bcrypt": "^6.0.0",
+		"marked": "^18.0.11"
+	},
+	"overrides": {
+		"cookie": "^0.7.0",
+		"deepmerge-ts": "^8.0.0",
+		"mysql2": "^3.23.1"
+	},
+	"prisma": {
+		"seed": "bun prisma/seed.ts"
+	}
+}

@@ -1,0 +1,41 @@
+name: CI Sanity & Resilience Audit
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    name: Strict Sanity Audit on Bun 1.4+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun Environment
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.x
+
+      - name: Install Dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate Prisma Client Types
+        run: bun x prisma generate
+
+      - name: Strict Svelte Diagnostics Check
+        run: bun x svelte-check --tsconfig ./tsconfig.json
+
+      - name: Strict TypeScript Compilation Check
+        run: bun x tsc --noEmit
+
+      - name: Production Bundle Verification
+        run: bun run build
+
+      - name: Package Security Audit
+        run: bun pm audit
